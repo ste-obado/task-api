@@ -38,8 +38,8 @@ class taskview(BaseModel):
     #validate status
     @field_validator("status")
     def validate_status(cls,status):
-        if status not in ["pending","inprogress","completed"]:
-            raise ValueError("Status must be pending, inprogress, or completed")
+        if status not in ["pending","in_progress","completed"]:
+            raise ValueError("Status must be pending, in_progress, or completed")
         return status
     
 

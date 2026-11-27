@@ -1,5 +1,5 @@
 from database import Base
-from sqlalchemy import ForeignKey, Integer,String,DateTime,Column,Boolean,DateTime
+from sqlalchemy import ForeignKey, Integer,String,DateTime,Column,Boolean,DateTime,EmailStr
 from sqlalchemy.orm import relationship
 from datetime import datetime, timezone
 
@@ -7,7 +7,7 @@ class User(Base):
     __tablename__="user"
     id=Column(Integer,primary_key=True,index=True)
     username=Column(String(100))
-    email=Column(String(100),unique=True)
+    email=Column(EmailStr,unique=True)
     is_active=Column(Boolean,default=True)
     password=Column(String(100))
     #python convinience replace join query in db
